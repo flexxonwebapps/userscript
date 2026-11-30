@@ -5,8 +5,8 @@
 // @description  Dashboard addon functions for capturing script-text in PRE elements and run it as expected.
 // @author       You
 // @match        https://flexxonlive.go.akamai-access.com/FlexxonLive/*
-// @updateURL    https://raw.githubusercontent.com/flexxonwebapps/userscript/main/system-wikipage-runpretagfordoingscripts.js
-// @downloadURL  https://raw.githubusercontent.com/flexxonwebapps/userscript/main/system-wikipage-runpretagfordoingscripts.js
+// @updateURL    https://raw.githubusercontent.com/flexxonwebapps/userscript/main/system-wikipage-runpretagfordoingscripts.user.js
+// @downloadURL  https://raw.githubusercontent.com/flexxonwebapps/userscript/main/system-wikipage-runpretagfordoingscripts.user.js
 // @icon         https://www.flexxon.com/wp-content/uploads/2021/04/cropped-Favicon-1-1.ico
 // @grant        none
 // ==/UserScript==

@@ -40,7 +40,7 @@
 									var script = d.createElement("SCRIPT");
 									script.textContent = textareaTag.value;
 									d.body.appendChild(script);
-									wkElm.setAttribute("data-status", "loading-done");
+									wkElm.setAttribute(statusAttr, doneMarker);
 								} catch (err) {
 									console.error("Error running post script:", err);
 								}

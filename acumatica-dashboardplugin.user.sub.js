@@ -5,6 +5,7 @@
 // @connect      script.google.com
 // @scriptUrl    https://raw.githubusercontent.com/flexxonwebapps/userscript/main/system-wikipage-dashboardsharelinks.user.js
 // @scriptUrl    https://raw.githubusercontent.com/flexxonwebapps/userscript/main/system-wikipage-embeddedpageforflexxon.user.js
+// @scriptUrl    https://raw.githubusercontent.com/flexxonwebapps/userscript/main/system-wikipage-runpretagfordoingscripts.js
 // ==/UserSubscribe==
 
 /*
@@ -16,5 +17,9 @@
   ✅ system-wikipage-embeddedpageforflexxon.user.js
   🔔  Acumatica Live - [Dashboard]: EmbeddedPageForAcumaticaUsers
   💡  Acumatica System - Dashboard customizable share links by adding header widgets.
+  
+  ✅ system-wikipage-runpretagfordoingscripts.js
+  🔔  Acumatica Live - [Dashboard]: Run Wiki Widget Scripts
+  💡  Acumatica System - Dashboard addon functions for capturing script-text in PRE elements and run it as expected.
   ============
 */

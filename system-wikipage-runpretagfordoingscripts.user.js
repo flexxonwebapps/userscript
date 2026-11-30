@@ -16,7 +16,7 @@
 (function() {
     'use strict';
 	
-	const reqWikiPageByDashboardID = ['DB000102'];
+	const reqWikiPageByDashboardID = ['DB000102','DB000103','DB000099'];
 	
 	if(reqWikiPageByDashboardID instanceof Array){
 		const reqMainElmClass = 'acumaticadashboard-wikipageframe';

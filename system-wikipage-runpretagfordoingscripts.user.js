@@ -34,11 +34,11 @@
 						reqWikiElms.forEach(function(wkElm){
 							if(wkElm.getAttribute(statusAttr)==doneMarker) return;
 							const wikiPN = wkElm.parentNode;
-							const reqPreScriptTags = wikiPN.querySelectorAll('textarea.'+reqPreScriptElmClass);
-							reqPreScriptTags.forEach(function(preScriptTag){
+							const reTextareaTags = wikiPN.querySelectorAll('textarea.'+reqPreScriptElmClass);
+							reTextareaTags.forEach(function(textareaTag){
 								try {
 									var script = d.createElement("SCRIPT");
-									script.textContent = preScriptTag.textContent;
+									script.textContent = textareaTag.value;
 									d.body.appendChild(script);
 									wkElm.setAttribute("data-status", "loading-done");
 								} catch (err) {

@@ -21,17 +21,9 @@
 	if(reqWikiPageByDashboardID instanceof Array){
 		const reqMainElmClass = 'acumaticadashboard-wikipageframe';
 		const reqPreScriptElmClass = 'wikipostedscriptingtags';
-	
-		function decodeHtmlEntities(x){
-			if(typeof x !== "string" || !x.includes("&")) return x ?? "";
-			const xArea = document.createElement("textarea");
-			xArea.innerHTML = x; return xArea.value;
-		}
-		
-		const d = document;
-		const screenTimer = setInterval(function(){
+
+		const d = document, screenTimer = setInterval(function(){
 			if(typeof __screenID != 'undefined'){
-				screenTimer=null;
 				var sID = __screenID.replace(/\./g,'').toString();
 				if(sID){
 					if(reqWikiPageByDashboardID.indexOf(sID)==-1){
@@ -42,16 +34,15 @@
 						reqWikiElms.forEach(function(wkElm){
 							if(wkElm.getAttribute(statusAttr)==doneMarker) return;
 							const wikiPN = wkElm.parentNode;
-							const reqPreScriptTags = wikiPN.querySelectorAll('pre.'+reqPreScriptElmClass);
+							const reqPreScriptTags = wikiPN.querySelectorAll('textarea.'+reqPreScriptElmClass);
 							reqPreScriptTags.forEach(function(preScriptTag){
-								const scriptText = decodeHtmlEntities(preScriptTag.innerHTML);
 								try {
-									var nScript = d.createElement('SCRIPT');
-									nScript.textContent = pre.textContent;
+									var script = d.createElement("SCRIPT");
+									script.textContent = preScriptTag.textContent;
 									d.body.appendChild(script);
-									wkElm.setAttribute(statusAttr, doneMarker);
+									wkElm.setAttribute("data-status", "loading-done");
 								} catch (err) {
-									console.error('WikiJS:: Error during Running PRE Tag-Script: "' err);
+									console.error("Error running post script:", err);
 								}
 							});
 						});

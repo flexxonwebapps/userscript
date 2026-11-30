@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Acumatica Live - [Dashboard]: Run Wiki Widget Scripts
 // @namespace    https://github.com/flexxonwebapps
-// @version      26.1130.1
+// @version      26.1130.2
 // @description  Dashboard addon functions for capturing script-text in PRE elements and run it as expected.
 // @author       You
 // @match        https://flexxonlive.go.akamai-access.com/FlexxonLive/*
@@ -46,12 +46,12 @@
 							reqPreScriptTags.forEach(function(preScriptTag){
 								const scriptText = decodeHtmlEntities(preScriptTag.innerHTML);
 								try {
-									var script = d.createElement("SCRIPT");
-									script.textContent = pre.textContent;
+									var nScript = d.createElement('SCRIPT');
+									nScript.textContent = pre.textContent;
 									d.body.appendChild(script);
-									wkElm.setAttribute("data-status", "loading-done");
+									wkElm.setAttribute(statusAttr, doneMarker);
 								} catch (err) {
-									console.error("Error running post script:", err);
+									console.error('WikiJS:: Error during Running PRE Tag-Script: "' err);
 								}
 							});
 						});

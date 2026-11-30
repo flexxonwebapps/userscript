@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Acumatica Live - [Dashboard]: Run Wiki Widget Scripts
 // @namespace    https://github.com/flexxonwebapps
-// @version      26.1130.2
+// @version      26.1130.3
 // @description  Dashboard addon functions for capturing script-text in PRE elements and run it as expected.
 // @author       You
 // @match        https://flexxonlive.go.akamai-access.com/FlexxonLive/*

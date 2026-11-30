@@ -16,7 +16,17 @@
 (function() {
     'use strict';
 	
-	const reqWikiPageByDashboardID = ['DB000102','DB000103','DB000099'];
+	const reqWikiPageByDashboardID = [
+		'DB000094',  //Sales Dashboard
+		'DB000111',  //CS Dashboard
+		'DB000109',  //Pipeline Analysis (& Ratio)
+		'DB000108',  //PipeLine CRM (Stage)
+		'DB000102',  //Logistic Info Sharing
+		'DB000103',  //Guideline Docs
+		'DB000099',  //Process & Flow Guides (Sharing Links/Docs) + Online Tools/Apps
+		'DB000069',  //Logistic courier accounts info
+		'DB000096'   //Date-Code Generator
+	];
 	
 	if(reqWikiPageByDashboardID instanceof Array){
 		const reqMainElmClass = 'acumaticadashboard-wikipageframe';

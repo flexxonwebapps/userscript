@@ -45,7 +45,7 @@
 						reqWikiElms.forEach(function(wkElm){
 							if(wkElm.getAttribute(statusAttr)==doneMarker) return;
 							let thisLoadCC = parseInt(wkElm.getAttribute(ccAttr))||0;
-							console.log('UserJS[ScriptCat]:: New Wiki for Pre-Script found! ~ ', textareaTag);
+							console.log('UserJS[ScriptCat]:: New Wiki for Pre-Script found! ~ ', wkElm);
 							const wikiPN = wkElm.parentNode;
 							const reTextareaTags = wikiPN.querySelectorAll('textarea.'+reqPreScriptElmClass);
 							reTextareaTags.forEach(function(textareaTag){

@@ -52,7 +52,7 @@
 								if(textareaTag.getAttribute(statusAttr)==doneMarker) return;
 								try {
 									const nJS = d.createElement("SCRIPT");
-									nJS.textContent = textareaTag.value;
+									nJS.textContent = textareaTag.value.trim();
 									d.body.appendChild(nJS);
 									textareaTag.setAttribute(statusAttr, doneMarker);
 									thisLoadCC++;

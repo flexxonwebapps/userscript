@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Acumatica Live - [Dashboard]: Run Wiki Widget Scripts
 // @namespace    https://github.com/flexxonwebapps
-// @version      26.1130.7
+// @version      26.1130.8
 // @description  Dashboard addon functions for capturing script-text in PRE elements and run it as expected.
 // @author       You
 // @match        https://flexxonlive.go.akamai-access.com/FlexxonLive/*
@@ -54,6 +54,7 @@
 									const nJS = d.createElement("SCRIPT");
 									nJS.textContent = textareaTag.value.trim();
 									d.body.appendChild(nJS);
+									nJS.remove();
 									textareaTag.setAttribute(statusAttr, doneMarker);
 									thisLoadCC++;
 									console.log('UserJS[ScriptCat]:: New textarea script added !! ~ ', textareaTag);

@@ -41,7 +41,7 @@
 						clearInterval(screenTimer);
 					} else {
 						const statusAttr = 'data-status', doneMarker = 'script-loadingdone', ccAttr = 'status-loadcounter';
-						const reqWikiElms = d.querySelectorAll('div.'+reqMainElmClass+':not(['+statusAttr+'="'+doneMarker+'"]');
+						const reqWikiElms = d.querySelectorAll('div.'+reqMainElmClass+':not(['+statusAttr+'="'+doneMarker+'"])');
 						reqWikiElms.forEach(function(wkElm){
 							if(wkElm.getAttribute(statusAttr)==doneMarker) return;
 							let thisLoadCC = parseInt(wkElm.getAttribute(ccAttr))||0;

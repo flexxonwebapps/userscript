@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Acumatica Live - [Dashboard]: Run Wiki Widget Scripts
 // @namespace    https://github.com/flexxonwebapps
-// @version      26.1130.5
+// @version      26.1130.6
 // @description  Dashboard addon functions for capturing script-text in PRE elements and run it as expected.
 // @author       You
 // @match        https://flexxonlive.go.akamai-access.com/FlexxonLive/*
@@ -48,10 +48,11 @@
 							const reTextareaTags = wikiPN.querySelectorAll('textarea.'+reqPreScriptElmClass);
 							reTextareaTags.forEach(function(textareaTag){
 								try {
-									var script = d.createElement("SCRIPT");
-									script.textContent = textareaTag.value;
-									d.body.appendChild(script);
+									const nJS = d.createElement("SCRIPT");
+									nJS.textContent = textareaTag.value;
+									d.body.appendChild(nJS);
 									wkElm.setAttribute(statusAttr, doneMarker);
+									console.log('UserJS[ScriptCat]:: New textarea script added !! ~ ', wkElm);
 								} catch (err) {
 									console.error("Error running post script:", err);
 								}

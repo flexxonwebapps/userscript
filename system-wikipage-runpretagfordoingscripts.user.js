@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Acumatica Live - [Dashboard]: Run Wiki Widget Scripts
 // @namespace    https://github.com/flexxonwebapps
-// @version      26.1130.6
+// @version      26.1130.7
 // @description  Dashboard addon functions for capturing script-text in PRE elements and run it as expected.
 // @author       You
 // @match        https://flexxonlive.go.akamai-access.com/FlexxonLive/*
@@ -40,23 +40,33 @@
 					if(reqWikiPageByDashboardID.indexOf(sID)==-1){
 						clearInterval(screenTimer);
 					} else {
-						const statusAttr = 'data-status', doneMarker = 'script-loadingdone';
+						const statusAttr = 'data-status', doneMarker = 'script-loadingdone', ccAttr = 'status-loadcounter';
 						const reqWikiElms = d.querySelectorAll('div.'+reqMainElmClass+':not(['+statusAttr+'="'+doneMarker+'"]');
 						reqWikiElms.forEach(function(wkElm){
 							if(wkElm.getAttribute(statusAttr)==doneMarker) return;
+							let thisLoadCC = parseInt(wkElm.getAttribute(ccAttr))||0;
+							console.log('UserJS[ScriptCat]:: New Wiki for Pre-Script found! ~ ', textareaTag);
 							const wikiPN = wkElm.parentNode;
 							const reTextareaTags = wikiPN.querySelectorAll('textarea.'+reqPreScriptElmClass);
 							reTextareaTags.forEach(function(textareaTag){
+								if(textareaTag.getAttribute(statusAttr)==doneMarker) return;
 								try {
 									const nJS = d.createElement("SCRIPT");
 									nJS.textContent = textareaTag.value;
 									d.body.appendChild(nJS);
-									wkElm.setAttribute(statusAttr, doneMarker);
-									console.log('UserJS[ScriptCat]:: New textarea script added !! ~ ', wkElm);
+									textareaTag.setAttribute(statusAttr, doneMarker);
+									thisLoadCC++;
+									console.log('UserJS[ScriptCat]:: New textarea script added !! ~ ', textareaTag);
 								} catch (err) {
 									console.error("Error running post script:", err);
 								}
 							});
+							wkElm.setAttribute(ccAttr,thisLoadCC);
+							if(thisLoadCC===reTextareaTags.length){
+								wkElm.setAttribute(statusAttr, doneMarker);
+								console.log('UserJS[ScriptCat]:: Wiki Widget (id="'+(wkElm.id||'?')+'") has been completely loaded with its Textarea Pre-Scripts!');
+							}
+							if(thisLoadCC > reTextareaTags.length) console.warn('UserJS[ScriptCat]:: Loading over required element(s)!!!');
 						});
 					}
 				}
